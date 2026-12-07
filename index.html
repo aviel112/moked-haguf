@@ -56,6 +56,9 @@ html:not(.js) section{border-bottom:1px solid var(--line);padding-bottom:20px}
 .wm{border-color:var(--me);background:var(--me-bg)}.wm b{color:var(--me)}
 .f-a .wm,.f-m .wa{display:none}
 .st{display:inline-block;font-size:14px;font-weight:800;color:var(--me);border:1px solid var(--me);border-radius:999px;padding:2px 10px;margin-top:6px}
+.f-a section,.f-m section{display:block!important;border-bottom:1px solid var(--line);padding-bottom:14px}
+.f-a .nav,.f-m .nav,.f-a .stamp,.f-m .stamp,.f-a .ln.j,.f-m .ln.j,.f-a .ln.m,.f-m .ln.a,.f-a .st,.f-a .where,.f-a .num,.f-m .num{display:none!important}
+.f-a h1,.f-m h1{font-size:22px;margin-top:14px}
 .sth{font-size:13px;font-weight:800;color:var(--mut);margin:12px 0 4px}
 .ln.j{border:2px dashed var(--line);background:transparent;text-align:center}.ln.j .t{font-style:italic;color:var(--mut)}.ln.j .w{color:var(--mut)}
 
@@ -73,7 +76,7 @@ document.documentElement.classList.add('js');
 function get(k,d){try{return localStorage.getItem('moked:'+k)||d}catch(e){return d}}
 function set(k,v){try{localStorage.setItem('moked:'+k,v)}catch(e){}}
 var S=document.querySelectorAll('section'),N=S.length,i=Math.max(0,Math.min(N-1,+get('i',0)||0)),f=get('f','all');
-var HINT={all:'צהוב = קורל, כחול = אתה, מקווקו = ג\'ינגל ההמתנה. האפור מתחת לכל משפט = איך להגיד אותו.',a:'אוזניות ומסטיק. רק השורות של קורל.',m:'חולצה שחורה, טלפון ביד. רק השורות שלך.'};
+var HINT={all:'צהוב = קורל, כחול = אתה, מקווקו = ג\'ינגל ההמתנה. האפור מתחת לכל משפט = איך להגיד אותו.',a:'כל השורות של קורל בכל הפרקים, ברצף אחד ליד השולחן. גוללים למטה.',m:'רק השורות שלך, מסודרות לפי מקום. מסיימים מקום ועוברים לבא. גוללים למטה.'};
 function each(q,fn){Array.prototype.forEach.call(document.querySelectorAll(q),fn)}
 function render(){
  each('[data-f]',function(b){b.setAttribute('aria-pressed',b.dataset.f===f)});
