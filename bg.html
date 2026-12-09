@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מוקד הגוף</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;cursor:none}
+  body{
+    font-family:-apple-system,"SF Hebrew","Arial Hebrew",Arial,sans-serif;
+    background:radial-gradient(ellipse at 50% 45%,#12407a 0%,#0a2850 55%,#061a36 100%);
+    color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .top{position:fixed;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;
+    padding:2.2vh 3vw;font-size:2.2vh;color:#9fc3ee;font-weight:600}
+  .top b{color:#fff}
+  .dot{display:inline-block;width:1.4vh;height:1.4vh;border-radius:50%;background:#3ee08f;margin-inline-start:.8vw;vertical-align:middle}
+  .logo{display:flex;align-items:center;gap:2.5vw}
+  .mark{width:15vh;height:15vh;border-radius:26%;background:#1fb6ff;display:grid;place-items:center;
+    box-shadow:0 2vh 6vh rgba(0,0,0,.35)}
+  .mark svg{width:70%;height:70%}
+  h1{margin:0;font-size:15vh;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .sub{margin-top:3vh;font-size:3.6vh;color:#bcd6f5;font-weight:500}
+  .bar{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:center;gap:6vw;
+    padding:2.6vh 3vw;background:rgba(0,0,0,.22);font-size:2.4vh;color:#9fc3ee;font-weight:600}
+  .bar b{color:#fff;font-size:3vh;margin-inline-start:.6vw}
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>מוקד הגוף · שירות לקוחות</div>
+    <div>נציגים מחוברים <b id="ag">12</b><span class="dot"></span></div>
+  </div>
+
+  <div class="logo">
+    <div class="mark">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6,54 28,54 38,30 52,76 64,44 72,54 94,54"/>
+      </svg>
+    </div>
+    <h1>מוקד הגוף</h1>
+  </div>
+  <div class="sub">כי אתה חתיכת עצלן. אנחנו כאן בשבילך.</div>
+
+  <div class="bar">
+    <div>שיחות ממתינות<b id="q">247</b></div>
+    <div>זמן המתנה ממוצע<b>3 שבועות</b></div>
+    <div><b id="clk"></b></div>
+  </div>
+
+<script>
+  const clk=document.getElementById('clk'),q=document.getElementById('q');
+  function t(){const d=new Date();clk.textContent=d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})}
+  t();setInterval(t,10000);
+  let n=247;setInterval(()=>{n+=Math.random()<.7?1:-1;q.textContent=n},4000);
+  document.addEventListener('click',()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());
+</script>
+</body>
+</html>
